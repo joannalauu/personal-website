@@ -57,7 +57,6 @@
       <p>The quality of agent output is constrained by the integrity of the user input. Poor input will result in a weak agent response, and the user will likely blame the product instead of the question.</p>
       <p>Therefore, instead of asking users to write the queries for the agent, an internal chat agent asks the users what they're trying to accomplish with Deep Research and then helps them write the research questions against our internal guidelines. This maintains input quality and reduces user effort in creating a Deep Research run.</p>
       <p>Additionally, after creating a Deep Research run, many users immediately asked how long it would take. That was hard to answer, because runtime depends on two things: how many jobs are in the shared job queue, and how much searching each agent does before it settles on an answer. That second factor matters most, and we won’t know its value until the run finishes. So we estimate from the number of jobs in the queue and show a range: a likely ready time if these jobs go at a typical pace, and a later time if they’re slow.</p>
-      <p>Many users also wondered how they could log research data that they find interesting and take further action with it. Therefore, we added CRM integration for users to push research data as custom objects into Salesforce and Hubspot. Additionally, the launch of <a href="https://www.nationgraph.com/compass">NationGraph Compass</a> allowed users to configure integrated workflows that turn data into targeted outreach.</p>
 
       <h3>Cost optimization after shipping v1</h3>
       <p>When Deep Research first hit production, each agent run was expensive enough that cost became the main barrier to adoption. This is because during our first iteration, we focused on getting the agent to provide the most comprehensive answer without watching its cost.</p>
@@ -69,11 +68,9 @@
       <img class="blog-figure" src="/images/building-a-deep-research-agent-at-nationgraph/context-filtering-pipeline.png" alt="Context filtering pipeline: tool results under 8,000 characters pass through; longer ones are BM25 pre-filtered if over 70,000 characters, then LLM-extracted before being appended to memory" width="2000" height="1535" />
 
       <h3>Impact</h3>
-      <p>We measured the impact of this project by two metrics: the number of deep research runs created and the amount of credits spent on the feature. Unfortunately, the exact values of these metrics cannot be disclosed.</p>
-
-      <h3>Overall takeaways</h3>
-      <p>Always do beta testing internally before shipping a new feature. Watch where your assumptions about the UX fall apart. Take notes on repeated unexpected behavior as users navigate the UI.</p>
-      <p>Review agent traces in detail, not just accuracy and cost. While building the filtering pipeline, traces showed me the agent was re-fetching pages it had already fetched and filtered. That led to building a tool call deduplication map, which returns a short reference to the earlier result instead of refetching.</p>
+      <p>We measured the impact of this project by the amount of credits spent on the feature.</p>
+        
+      <p>Approximately $150k worth of credits were spent within the first 3 months of launch.</p>
     </main>
   </body>
 </html>
